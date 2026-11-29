@@ -1,7 +1,7 @@
-﻿using System.IO;
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Text.Json;
-using MemoryLingo.Infrastructure.Logging;
+using MemoryLingo.Core.Contracts.Logging;
+using MemoryLingo.Core.Contracts.VocabularyProgress;
 
 namespace MemoryLingo.Infrastructure.VocabularyProgress;
 

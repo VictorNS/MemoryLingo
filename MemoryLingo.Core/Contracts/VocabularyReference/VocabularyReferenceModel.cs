@@ -1,6 +1,4 @@
-using System.IO;
-
-namespace MemoryLingo.Infrastructure.VocabularyReference;
+namespace MemoryLingo.Core.Contracts.VocabularyReference;
 
 public class VocabularyReferenceModel
 {

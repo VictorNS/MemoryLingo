@@ -1,4 +1,4 @@
-﻿using MemoryLingo.Infrastructure.VocabularyProgress;
+﻿using MemoryLingo.Core.Contracts.VocabularyProgress;
 
 namespace MemoryLingo.Core.Models;
 

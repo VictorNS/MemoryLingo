@@ -1,6 +1,6 @@
-﻿using System.IO;
-using System.Text.Json;
-using MemoryLingo.Infrastructure.Settings;
+﻿using System.Text.Json;
+using MemoryLingo.Core.Contracts.Settings;
+using MemoryLingo.Core.Contracts.VocabularyReference;
 
 namespace MemoryLingo.Infrastructure.VocabularyReference;
 

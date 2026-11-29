@@ -1,4 +1,4 @@
-namespace MemoryLingo.Infrastructure.SpeechSynthesis;
+namespace MemoryLingo.Core.Contracts.SpeechSynthesis;
 
 public interface ISynthesisService
 {

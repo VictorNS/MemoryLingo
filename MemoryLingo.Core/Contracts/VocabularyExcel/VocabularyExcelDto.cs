@@ -1,6 +1,6 @@
 ﻿using MemoryLingo.Core.Models;
 
-namespace MemoryLingo.Infrastructure.VocabularyExcel;
+namespace MemoryLingo.Core.Contracts.VocabularyExcel;
 
 public class VocabularyExcelDto
 {

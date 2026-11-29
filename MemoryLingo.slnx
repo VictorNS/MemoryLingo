@@ -2,5 +2,6 @@
   <Project Path="MemoryLingo.Core\MemoryLingo.Core.csproj" />
   <Project Path="MemoryLingo.Infrastructure\MemoryLingo.Infrastructure.csproj" />
   <Project Path="MemoryLingo.Windows\MemoryLingo.Windows.csproj" />
+  <Project Path="MemoryLingo.Avalonia\MemoryLingo.Avalonia.csproj" />
   <Project Path="MemoryLingo.Tests\MemoryLingo.Tests.csproj" />
 </Solution>

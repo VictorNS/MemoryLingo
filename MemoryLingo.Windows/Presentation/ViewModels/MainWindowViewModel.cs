@@ -4,12 +4,12 @@ using System.Runtime.CompilerServices;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
+using MemoryLingo.Core.Contracts.Logging;
+using MemoryLingo.Core.Contracts.Settings;
+using MemoryLingo.Core.Contracts.SpeechSynthesis;
+using MemoryLingo.Core.Contracts.VocabularyReference;
 using MemoryLingo.Core.Models;
 using MemoryLingo.Core.Services;
-using MemoryLingo.Infrastructure.Logging;
-using MemoryLingo.Infrastructure.Settings;
-using MemoryLingo.Infrastructure.SpeechSynthesis;
-using MemoryLingo.Infrastructure.VocabularyReference;
 using MemoryLingo.Presentation.Commands;
 using SW = System.Windows;
 

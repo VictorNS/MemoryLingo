@@ -1,12 +1,13 @@
-﻿using MemoryLingo.Core.Models;
-using MemoryLingo.Infrastructure.Settings;
-using MemoryLingo.Infrastructure.VocabularyExcel;
-using MemoryLingo.Infrastructure.VocabularyProgress;
-using MemoryLingo.Infrastructure.VocabularyReference;
+﻿using MemoryLingo.Core.Contracts.Settings;
+using MemoryLingo.Core.Contracts.VocabularyExcel;
+using MemoryLingo.Core.Contracts.VocabularyProgress;
+using MemoryLingo.Core.Contracts.VocabularyReference;
+using MemoryLingo.Core.Models;
+using MemoryLingo.Core.Services;
 using NSubstitute;
 using Xunit;
 
-namespace MemoryLingo.Core.Services;
+namespace MemoryLingo.Tests;
 
 public class LearnServiceTests
 {

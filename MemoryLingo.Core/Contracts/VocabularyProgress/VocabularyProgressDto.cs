@@ -1,4 +1,4 @@
-﻿namespace MemoryLingo.Infrastructure.VocabularyProgress;
+﻿namespace MemoryLingo.Core.Contracts.VocabularyProgress;
 
 public class VocabularyProgressDto
 {

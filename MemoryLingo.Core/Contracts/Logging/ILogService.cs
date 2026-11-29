@@ -1,4 +1,4 @@
-namespace MemoryLingo.Infrastructure.Logging;
+namespace MemoryLingo.Core.Contracts.Logging;
 
 public interface ILogService
 {

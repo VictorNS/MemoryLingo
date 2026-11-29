@@ -1,8 +1,8 @@
 ﻿using System.Windows;
+using MemoryLingo.Core.Contracts.Logging;
+using MemoryLingo.Core.Contracts.Settings;
+using MemoryLingo.Core.Contracts.SpeechSynthesis;
 using MemoryLingo.Core.Services;
-using MemoryLingo.Infrastructure.Logging;
-using MemoryLingo.Infrastructure.Settings;
-using MemoryLingo.Infrastructure.SpeechSynthesis;
 using MemoryLingo.Presentation.ViewModels;
 using SWI = System.Windows.Input;
 

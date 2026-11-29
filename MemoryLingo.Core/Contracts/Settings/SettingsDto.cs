@@ -1,4 +1,4 @@
-﻿namespace MemoryLingo.Infrastructure.Settings;
+﻿namespace MemoryLingo.Core.Contracts.Settings;
 
 public class SettingsDto
 {

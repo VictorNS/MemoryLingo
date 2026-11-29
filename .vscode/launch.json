@@ -7,6 +7,12 @@
 			"type": "dotnet",
 			"request": "launch",
 			"projectPath": "${workspaceFolder}/MemoryLingo.Windows/MemoryLingo.Windows.csproj"
+		},
+        {
+			"name": "debug-avalonia",
+			"type": "dotnet",
+			"request": "launch",
+			"projectPath": "${workspaceFolder}/MemoryLingo.Avalonia/MemoryLingo.Avalonia.csproj"
 		}
 
     ]

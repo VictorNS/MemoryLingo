@@ -1,7 +1,8 @@
 ﻿using Xunit;
 using MemoryLingo.Core.Models;
+using MemoryLingo.Core.Services;
 
-namespace MemoryLingo.Core.Services;
+namespace MemoryLingo.Tests;
 
 public class EntryValidationServiceTests
 {

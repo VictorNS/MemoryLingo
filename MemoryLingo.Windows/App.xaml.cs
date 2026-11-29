@@ -1,10 +1,16 @@
-﻿using MemoryLingo.Core.Services;
+﻿using MemoryLingo.Core.Contracts.Logging;
+using MemoryLingo.Core.Contracts.Settings;
+using MemoryLingo.Core.Contracts.SpeechSynthesis;
+using MemoryLingo.Core.Contracts.VocabularyExcel;
+using MemoryLingo.Core.Contracts.VocabularyProgress;
+using MemoryLingo.Core.Contracts.VocabularyReference;
+using MemoryLingo.Core.Services;
 using MemoryLingo.Infrastructure.Logging;
 using MemoryLingo.Infrastructure.Settings;
-using MemoryLingo.Infrastructure.SpeechSynthesis;
 using MemoryLingo.Infrastructure.VocabularyExcel;
 using MemoryLingo.Infrastructure.VocabularyProgress;
 using MemoryLingo.Infrastructure.VocabularyReference;
+using MemoryLingo.SpeechSynthesis;
 using Microsoft.Extensions.DependencyInjection;
 using SW = System.Windows;
 

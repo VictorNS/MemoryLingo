@@ -1,8 +1,9 @@
 using System.Speech.Synthesis;
-using MemoryLingo.Infrastructure.Logging;
-using MemoryLingo.Infrastructure.Settings;
+using MemoryLingo.Core.Contracts.Logging;
+using MemoryLingo.Core.Contracts.Settings;
+using MemoryLingo.Core.Contracts.SpeechSynthesis;
 
-namespace MemoryLingo.Infrastructure.SpeechSynthesis;
+namespace MemoryLingo.SpeechSynthesis;
 
 public class SynthesisService : IDisposable, ISynthesisService
 {

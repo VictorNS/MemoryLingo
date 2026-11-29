@@ -1,4 +1,4 @@
-﻿using MemoryLingo.Infrastructure.VocabularyReference;
+﻿using MemoryLingo.Core.Contracts.VocabularyReference;
 
 namespace MemoryLingo.Core.Services;
 

@@ -1,4 +1,4 @@
-namespace MemoryLingo.Infrastructure.VocabularyReference;
+namespace MemoryLingo.Core.Contracts.VocabularyReference;
 
 public class VocabularyReferenceDto
 {

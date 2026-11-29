@@ -1,6 +1,7 @@
+using MemoryLingo.Core.Services;
 using Xunit;
 
-namespace MemoryLingo.Core.Services;
+namespace MemoryLingo.Tests;
 
 public class SpeechServiceTests
 {

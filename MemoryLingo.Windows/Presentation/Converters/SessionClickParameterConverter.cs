@@ -1,5 +1,5 @@
 using System.Globalization;
-using MemoryLingo.Infrastructure.VocabularyReference;
+using MemoryLingo.Core.Contracts.VocabularyReference;
 using MemoryLingo.Presentation.Commands;
 using SWD = System.Windows.Data;
 

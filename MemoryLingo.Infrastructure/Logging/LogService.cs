@@ -1,5 +1,5 @@
-using System.IO;
 using System.Text;
+using MemoryLingo.Core.Contracts.Logging;
 
 namespace MemoryLingo.Infrastructure.Logging;
 
