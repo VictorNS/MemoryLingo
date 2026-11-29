@@ -19,7 +19,6 @@ public class MainWindowViewModel : INotifyPropertyChanged
 {
 	#region logic properties
 	readonly ISettingsStore _settingsService;
-	readonly SettingsDto _settings;
 	readonly EntryValidationService _entryValidationService;
 	readonly ILearnService _learnService;
 	readonly ILogService _logService;
@@ -33,45 +32,50 @@ public class MainWindowViewModel : INotifyPropertyChanged
 	#endregion logic properties
 
 	#region Application settings properties
+	private int _learnedEntryDelay;
+
+	private int _randomizeLevel;
 	public int RandomizeLevel
 	{
-		get => _settings.Behavior.RandomizeLevel;
+		get => _randomizeLevel;
 		set
 		{
-			if (_settings.Behavior.RandomizeLevel != value)
+			if (_randomizeLevel != value)
 			{
-				_settings.Behavior.RandomizeLevel = value;
-				SaveSettings();
+				_randomizeLevel = value;
+				SaveSettings(settings => settings.Behavior.RandomizeLevel = value);
 				OnPropertyChanged();
 			}
 		}
 	}
 
+	private int _lessonSize;
 	public int LessonSize
 	{
-		get => _settings.Learn.LessonSize;
+		get => _lessonSize;
 		set
 		{
 			int clamped = Math.Clamp(value, 3, 100);
-			if (_settings.Learn.LessonSize != clamped)
+			if (_lessonSize != clamped)
 			{
-				_settings.Learn.LessonSize = clamped;
-				SaveSettings();
+				_lessonSize = clamped;
+				SaveSettings(settings => settings.Learn.LessonSize = value);
 				OnPropertyChanged();
 			}
 		}
 	}
 
+	private int _lessonRepeatCount;
 	public int LessonRepeatCount
 	{
-		get => _settings.Learn.LessonRepeatCount;
+		get => _lessonRepeatCount;
 		set
 		{
 			int clamped = Math.Clamp(value, 1, 100);
-			if (_settings.Learn.LessonRepeatCount != clamped)
+			if (_lessonRepeatCount != clamped)
 			{
-				_settings.Learn.LessonRepeatCount = clamped;
-				SaveSettings();
+				_lessonRepeatCount = clamped;
+				SaveSettings(settings => settings.Learn.LessonRepeatCount = value);
 				OnPropertyChanged();
 			}
 		}
@@ -450,12 +454,17 @@ public class MainWindowViewModel : INotifyPropertyChanged
 		ILogService logService, ISpeechService speechService, ISynthesisService synthesisService)
 	{
 		_settingsService = settingsService;
-		_settings = settingsService.Get();
 		_entryValidationService = entryValidationService;
 		_learnService = learnService;
 		_logService = logService;
 		_speechService = speechService;
 		_synthesisService = synthesisService;
+
+		var settings = settingsService.Get();
+		_learnedEntryDelay = settings.Behavior.LearnedEntryDelay;
+		_randomizeLevel = settings.Behavior.RandomizeLevel;
+		_lessonSize = settings.Learn.LessonSize;
+		_lessonRepeatCount = settings.Learn.LessonRepeatCount;
 
 		ShowTipsCommand = new RelayCommand(ShowTips);
 		AddVocabularyCommand = new RelayCommand(AddVocabulary);
@@ -635,11 +644,13 @@ public class MainWindowViewModel : INotifyPropertyChanged
 	#endregion Lesson
 
 	#region Application settings
-	void SaveSettings()
+	void SaveSettings(Action<SettingsDto> updateSettings)
 	{
 		try
 		{
-			_settingsService.Save(_settings);
+			var settings = _settingsService.Get();
+			updateSettings(settings);
+			_settingsService.Save(settings);
 		}
 		catch (Exception ex)
 		{
@@ -785,7 +796,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 				return;
 			}
 
-			SpeakPreviousEntryThenInitializeNext();
+			await SpeakPreviousEntryThenInitializeNext();
 			return;
 		}
 
@@ -796,7 +807,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 		}
 	}
 
-	async void SpeakPreviousEntryThenInitializeNext()
+	async Task SpeakPreviousEntryThenInitializeNext()
 	{
 		await Task.Delay(TimeSpan.FromMilliseconds(100));
 		await SpeakPreviousEntry();
@@ -809,7 +820,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 			IsOverlayVisible = true;
 			_previous = _current;
 			ShowPreviousEntry();
-			await Task.Delay(TimeSpan.FromMilliseconds(_settings.Behavior.LearnedEntryDelay));
+			await Task.Delay(TimeSpan.FromMilliseconds(_learnedEntryDelay));
 			await SpeakPreviousEntry();
 			await Task.Delay(TimeSpan.FromMilliseconds(100));
 			InitializeNextEntry();

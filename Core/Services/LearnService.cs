@@ -22,22 +22,20 @@ public interface ILearnService
 
 public class LearnService : ILearnService
 {
-	readonly ISettingsStore _settingsService;
+	readonly ISettingsStore _settingsStore;
 	readonly IVocabularyProgressStore _vocabularyProgressStore;
 	readonly IVocabularyReferenceService _vocabularyReferenceService;
 	readonly IVocabularyExcelReader _vocabularyService;
-	readonly SettingsDto _settings;
 	VocabularyExcelDto? _vocabulary;
 	VocabularyProgressDto? _vocabularyProgress;
 	LearnSession? _session;
 
-	public LearnService(ISettingsStore settingsService, IVocabularyProgressStore vocabularyProgressStore, IVocabularyReferenceService vocabularyReferenceService, IVocabularyExcelReader vocabularyService)
+	public LearnService(ISettingsStore settingsStore, IVocabularyProgressStore vocabularyProgressStore, IVocabularyReferenceService vocabularyReferenceService, IVocabularyExcelReader vocabularyService)
 	{
-		_settingsService = settingsService;
+		_settingsStore = settingsStore;
 		_vocabularyProgressStore = vocabularyProgressStore;
 		_vocabularyReferenceService = vocabularyReferenceService;
 		_vocabularyService = vocabularyService;
-		_settings = _settingsService.Get();
 	}
 
 	#region VocabularyList
@@ -200,6 +198,7 @@ public class LearnService : ILearnService
 
 			if (sessionIndex > 0)
 			{
+				var settings = _settingsStore.Get();
 				var prevSession = sessionIndex - 1;
 
 				var prevSkippedEntries = _vocabularyProgress.Entries
@@ -216,8 +215,8 @@ public class LearnService : ILearnService
 					.Select(kv => kv.Key)
 					.ToList();
 				var percent = sessionIndex == 1
-					? _settings.Learn.DifficultEntriesSession2Percent
-					: _settings.Learn.DifficultEntriesSession3Percent;
+					? settings.Learn.DifficultEntriesSession2Percent
+					: settings.Learn.DifficultEntriesSession3Percent;
 				var takeCount = (int)(prevEntries.Count * percent / 100.0);
 
 				for (int i = 0; i < prevEntries.Count; i++)
@@ -282,10 +281,11 @@ public class LearnService : ILearnService
 
 		if (expectQueueIndex >= _session.Queue.Count) // We have completed the session.
 		{
+			var settings = _settingsStore.Get();
 			expectQueueIndex = 0;
 			_session.LessonsCompletedCount++;
 
-			if (_session.LessonsCompletedCount >= _settings.Learn.LessonRepeatCount)
+			if (_session.LessonsCompletedCount >= settings.Learn.LessonRepeatCount)
 				return GetFirstEntryOfNewSession(); // Start a new session if the repeat count is reached.
 		}
 
@@ -320,12 +320,13 @@ public class LearnService : ILearnService
 		if (_vocabulary is null || _session is null)
 			return [];
 
+		var settings = _settingsStore.Get();
 		List<string> queue;
 		var sessionIndex = _session.SessionIndex;
-		var exerciseSize = _settings.Learn.LessonSize;
+		var exerciseSize = settings.Learn.LessonSize;
 
 		// Level 0: just take the first N entries (no randomization)
-		if (_settings.Behavior.RandomizeLevel == 0)
+		if (settings.Behavior.RandomizeLevel == 0)
 		{
 			queue = [.. entries.Take(exerciseSize).Select(kv => kv.Key)];
 		}
@@ -335,7 +336,7 @@ public class LearnService : ILearnService
 			queue = [.. entries.OrderBy(_ => Random.Shared.Next()).Take(exerciseSize).Select(kv => kv.Key)];
 		}
 		// Level 3: just randomize all entries
-		else if (_settings.Behavior.RandomizeLevel == 3)
+		else if (settings.Behavior.RandomizeLevel == 3)
 		{
 			queue = entries
 				.Select(kv => kv.Key)
@@ -344,7 +345,7 @@ public class LearnService : ILearnService
 				.ToList();
 		}
 		// Level 4: prioritize entries with fewer attempts
-		else if (_settings.Behavior.RandomizeLevel == 4)
+		else if (settings.Behavior.RandomizeLevel == 4)
 		{
 			queue = entries
 				.OrderBy(kv => kv.Value.Sessions[sessionIndex].CorrectAnswers)
@@ -368,7 +369,7 @@ public class LearnService : ILearnService
 			double startedP = 0.70;
 			double nearP = 0.65;
 
-			if (_settings.Behavior.RandomizeLevel == 2)
+			if (settings.Behavior.RandomizeLevel == 2)
 			{
 				startedP = 0.30;
 				nearP = 0.30;
@@ -421,9 +422,10 @@ public class LearnService : ILearnService
 
 		if (isAnswerCorrect)
 		{
+			var settings = _settingsStore.Get();
 			progressEntrySession.CorrectAnswers++;
 
-			if (progressEntrySession.CorrectAnswers >= _settings.Learn.CorrectAnswersToLearn)
+			if (progressEntrySession.CorrectAnswers >= settings.Learn.CorrectAnswersToLearn)
 			{
 				progressEntrySession.IsLearned = true;
 				_session.VocabularyLearnedCount++;

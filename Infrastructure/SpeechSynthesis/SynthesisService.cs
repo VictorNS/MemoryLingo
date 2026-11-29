@@ -13,8 +13,7 @@ public interface ISynthesisService
 public class SynthesisService : IDisposable, ISynthesisService
 {
 	readonly ILogService _logService;
-	readonly ISettingsStore _settingsService;
-	readonly SettingsDto _settings;
+	readonly ISettingsStore _settingsStore;
 	SpeechSynthesizer _synthesizer = new();
 	string _currentLang = string.Empty;
 	private bool disposedValue;
@@ -22,17 +21,17 @@ public class SynthesisService : IDisposable, ISynthesisService
 	public SynthesisService(ILogService logService, ISettingsStore settingsService)
 	{
 		_logService = logService;
-		_settingsService = settingsService;
-		_settings = _settingsService.Get();
+		_settingsStore = settingsService;
 	}
 
 	public void Speak(string lang, string text)
 	{
+		var settings = _settingsStore.Get();
 		try
 		{
 			if (_currentLang != lang)
 			{
-				if (_settings.Speech.TryGetValue(lang, out var langSettings) && langSettings.IsActive)
+				if (settings.Speech.TryGetValue(lang, out var langSettings) && langSettings.IsActive)
 				{
 					_synthesizer.SelectVoice(langSettings.Voice);
 					_synthesizer.Rate = langSettings.Rate;
