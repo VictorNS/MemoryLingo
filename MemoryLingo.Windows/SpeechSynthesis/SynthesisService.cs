@@ -4,12 +4,6 @@ using MemoryLingo.Infrastructure.Settings;
 
 namespace MemoryLingo.Infrastructure.SpeechSynthesis;
 
-public interface ISynthesisService
-{
-	void Dispose();
-	void Speak(string lang, string text);
-}
-
 public class SynthesisService : IDisposable, ISynthesisService
 {
 	readonly ILogService _logService;

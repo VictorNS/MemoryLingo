@@ -3,10 +3,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-			"name": "Debug",
+			"name": "debug-win",
 			"type": "dotnet",
 			"request": "launch",
-			"projectPath": "${workspaceFolder}/MemoryLingo.csproj"
+			"projectPath": "${workspaceFolder}/MemoryLingo.Windows/MemoryLingo.Windows.csproj"
 		}
 
     ]

@@ -3,11 +3,6 @@ using System.Text;
 
 namespace MemoryLingo.Infrastructure.Logging;
 
-public interface ILogService
-{
-	void LogError(Exception ex, string context);
-}
-
 public class LogService : ILogService
 {
 	readonly string _filePath;

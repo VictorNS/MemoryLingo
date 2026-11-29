@@ -4,11 +4,6 @@ using MemoryLingo.Infrastructure.Excel;
 
 namespace MemoryLingo.Infrastructure.VocabularyExcel;
 
-public interface IVocabularyExcelReader
-{
-	VocabularyExcelDto LoadVocabulary(string filePath);
-}
-
 public class VocabularyExcelReader : IVocabularyExcelReader
 {
 	VocabularyExcelDto? _vocabulary;

@@ -5,12 +5,6 @@ using MemoryLingo.Infrastructure.Logging;
 
 namespace MemoryLingo.Infrastructure.VocabularyProgress;
 
-public interface IVocabularyProgressStore
-{
-	VocabularyProgressDto Load(string filePath);
-	void Save(string filePath, int sessionIndex, VocabularyProgressDto vocabularyProgress);
-}
-
 public class VocabularyProgressStore : IVocabularyProgressStore
 {
 	readonly ILogService _logService;

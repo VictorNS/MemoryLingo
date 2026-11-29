@@ -3,11 +3,6 @@ using System.Text.Json;
 
 namespace MemoryLingo.Infrastructure.Settings;
 
-public interface IPathSettingsStore
-{
-	PathSettings Get();
-}
-
 public class PathSettingsStore : IPathSettingsStore
 {
 	readonly string _filePath;

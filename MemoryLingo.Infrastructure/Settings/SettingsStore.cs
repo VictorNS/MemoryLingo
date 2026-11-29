@@ -3,12 +3,6 @@ using System.Text.Json;
 
 namespace MemoryLingo.Infrastructure.Settings;
 
-public interface ISettingsStore
-{
-	SettingsDto Get();
-	void Save(SettingsDto settings);
-}
-
 public class SettingsStore : ISettingsStore
 {
 	readonly string _filePath;
