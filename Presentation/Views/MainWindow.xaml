@@ -3,7 +3,7 @@
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 		xmlns:vm="clr-namespace:MemoryLingo.Presentation.ViewModels"
 		xmlns:converters="clr-namespace:MemoryLingo.Presentation.Converters"
-		Closed="Window_Closed" Loaded="Window_Loaded" StateChanged="Window_StateChanged"
+		Closed="Window_Closed" Loaded="Window_Loaded"
 		Title="Memory Lingo" Height="260" Width="600">
 
 	<Window.Resources>
