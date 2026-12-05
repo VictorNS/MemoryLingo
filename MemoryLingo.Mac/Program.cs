@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace MemoryLingo.Avalonia;
+namespace MemoryLingo;
 
 internal static class Program
 {

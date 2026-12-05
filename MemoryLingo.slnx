@@ -4,5 +4,6 @@
   <Project Path="MemoryLingo.WPF\MemoryLingo.WPF.csproj" />
   <Project Path="MemoryLingo.Windows\MemoryLingo.Windows.csproj" />
   <Project Path="MemoryLingo.Avalonia\MemoryLingo.Avalonia.csproj" />
+  <Project Path="MemoryLingo.Mac\MemoryLingo.Mac.csproj" />
   <Project Path="MemoryLingo.Tests\MemoryLingo.Tests.csproj" />
 </Solution>

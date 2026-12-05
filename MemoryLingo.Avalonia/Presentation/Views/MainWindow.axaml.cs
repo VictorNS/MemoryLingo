@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace MemoryLingo.Avalonia;
+namespace MemoryLingo;
 
 public partial class MainWindow : Window
 {

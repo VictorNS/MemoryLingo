@@ -9,11 +9,10 @@
 			"projectPath": "${workspaceFolder}/MemoryLingo.Windows/MemoryLingo.Windows.csproj"
 		},
         {
-			"name": "debug-avalonia",
+			"name": "debug-mac",
 			"type": "dotnet",
 			"request": "launch",
-			"projectPath": "${workspaceFolder}/MemoryLingo.Avalonia/MemoryLingo.Avalonia.csproj"
+			"projectPath": "${workspaceFolder}/MemoryLingo.Mac/MemoryLingo.Mac.csproj"
 		}
-
     ]
 }

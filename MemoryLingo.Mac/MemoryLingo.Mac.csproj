@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AssemblyName>MemoryLingo</AssemblyName>
+		<RootNamespace>MemoryLingo</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\MemoryLingo.Core\MemoryLingo.Core.csproj" />
+		<ProjectReference Include="..\MemoryLingo.Infrastructure\MemoryLingo.Infrastructure.csproj" />
+		<ProjectReference Include="..\MemoryLingo.Avalonia\MemoryLingo.Avalonia.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="MemoryLingo.Avalonia.MainWindow"
+        x:Class="MemoryLingo.MainWindow"
         Title="MemoryLingo"
         Width="800"
         Height="450" />
