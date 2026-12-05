@@ -1,6 +1,293 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MemoryLingo.Presentation.ViewModels"
+        xmlns:vr="using:MemoryLingo.Core.Contracts.VocabularyReference"
+        xmlns:models="using:MemoryLingo.Core.Models"
+        xmlns:converters="using:MemoryLingo.Presentation.Converters"
         x:Class="MemoryLingo.MainWindow"
-        Title="MemoryLingo"
-        Width="800"
-        Height="450" />
+        x:DataType="vm:MainWindowViewModel"
+        Icon="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/dyslexia-32.ico"
+        Title="Memory Lingo" Height="260" Width="600">
+
+	<Window.Styles>
+		<StyleInclude Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Styles/MainWindowStyles.axaml"/>
+	</Window.Styles>
+
+	<Window.Resources>
+		<converters:SessionClickParameterConverter x:Key="SessionClickParameterConverter"/>
+	</Window.Resources>
+
+	<TabControl SelectedIndex="{Binding SelectedTabIndex}">
+		<TabItem Header="Vocabularies">
+			<Grid RowDefinitions="Auto,*">
+				<WrapPanel Grid.Row="0" Classes="toolbar">
+					<Button Classes="link" Command="{Binding AddVocabularyCommand}">
+						<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+							<Image Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/add-16.png" Width="16" Height="16"/>
+							<TextBlock Text="Add Vocabulary" VerticalAlignment="Center" Margin="4,0,0,0"/>
+						</StackPanel>
+					</Button>
+					<Button Classes="link" Command="{Binding ReloadVocabulariesCommand}">
+						<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+							<Image Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+							<TextBlock Text="Reload all sessions" VerticalAlignment="Center" Margin="4,0,0,0"/>
+						</StackPanel>
+					</Button>
+				</WrapPanel>
+
+				<TableView Grid.Row="1" ItemsSource="{Binding VocabulariesCollection}" SelectionMode="Single">
+					<TableView.Columns>
+						<TableViewColumn Header="File Name" Width="250">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<TextBlock Classes="cell"
+									           Classes.old="{Binding LastSessionOlderThan7Days}"
+									           Classes.error="{Binding HasErrors}"
+									           Text="{Binding FileName}">
+										<ToolTip.Tip>
+											<StackPanel>
+												<TextBlock Text="{Binding FilePath}"/>
+												<TextBlock Text="{Binding ErrorMessage}" Foreground="Red" IsVisible="{Binding HasErrors}"/>
+											</StackPanel>
+										</ToolTip.Tip>
+									</TextBlock>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+						<TableViewColumn Header="Last Session" Width="110">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<TextBlock Classes="cell"
+									           Classes.old="{Binding LastSessionOlderThan7Days}"
+									           Text="{Binding LastSessionLocalTime, StringFormat='{}{0:yyyy-MM-dd HH-mm}'}"/>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+
+						<TableViewColumn Header="Session 1" Width="80">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<TextBlock Classes="cell time"
+									           Classes.old="{Binding LastSessionOlderThan7Days}"
+									           Text="{Binding Session1LocalTime, StringFormat='{}{0:yyyy-MM-dd HH-mm}'}"/>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+						<TableViewColumn Header="➡️Status" Width="110">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+										<Button Classes="link session"
+										        Content="{Binding Session1}"
+										        Command="{Binding $parent[TableView].((vm:MainWindowViewModel)DataContext).SessionClickCommand}"
+										        CommandParameter="{Binding Converter={StaticResource SessionClickParameterConverter}, ConverterParameter=0}"
+										        IsEnabled="{Binding !HasErrors}"/>
+										<Label Classes="session" Content="{Binding Session1AverageAttempts}"/>
+										<Button Classes="flat"
+										        ToolTip.Tip="Restart Session 1"
+										        Command="{Binding $parent[TableView].((vm:MainWindowViewModel)DataContext).RefreshSessionCommand}"
+										        CommandParameter="{Binding Converter={StaticResource SessionClickParameterConverter}, ConverterParameter=0}"
+										        IsEnabled="{Binding !HasErrors}">
+											<Image Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+										</Button>
+									</StackPanel>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+
+						<TableViewColumn Header="Session 2" Width="80">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<TextBlock Classes="cell time"
+									           Classes.old="{Binding LastSessionOlderThan7Days}"
+									           Classes.outdated="{Binding Session2Outdated}"
+									           Text="{Binding Session2LocalTime, StringFormat='{}{0:yyyy-MM-dd HH-mm}'}"/>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+						<TableViewColumn Header="➡️Status" Width="110">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+										<Button Classes="link session"
+										        Content="{Binding Session2}"
+										        Command="{Binding $parent[TableView].((vm:MainWindowViewModel)DataContext).SessionClickCommand}"
+										        CommandParameter="{Binding Converter={StaticResource SessionClickParameterConverter}, ConverterParameter=1}"
+										        IsEnabled="{Binding !HasErrors}"/>
+										<Label Classes="session" Content="{Binding Session2AverageAttempts}"/>
+										<Button Classes="flat"
+										        ToolTip.Tip="Restart Session 2"
+										        Command="{Binding $parent[TableView].((vm:MainWindowViewModel)DataContext).RefreshSessionCommand}"
+										        CommandParameter="{Binding Converter={StaticResource SessionClickParameterConverter}, ConverterParameter=1}"
+										        IsEnabled="{Binding !HasErrors}">
+											<Image Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+										</Button>
+									</StackPanel>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+
+						<TableViewColumn Header="Session 3" Width="80">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<TextBlock Classes="cell time"
+									           Classes.old="{Binding LastSessionOlderThan7Days}"
+									           Classes.outdated="{Binding Session3Outdated}"
+									           Text="{Binding Session3LocalTime, StringFormat='{}{0:yyyy-MM-dd HH-mm}'}"/>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+						<TableViewColumn Header="➡️Status" Width="110">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+										<Button Classes="link session"
+										        Content="{Binding Session3}"
+										        Command="{Binding $parent[TableView].((vm:MainWindowViewModel)DataContext).SessionClickCommand}"
+										        CommandParameter="{Binding Converter={StaticResource SessionClickParameterConverter}, ConverterParameter=2}"
+										        IsEnabled="{Binding !HasErrors}"/>
+										<Label Classes="session" Content="{Binding Session3AverageAttempts}"/>
+										<Button Classes="flat"
+										        ToolTip.Tip="Restart Session 3"
+										        Command="{Binding $parent[TableView].((vm:MainWindowViewModel)DataContext).RefreshSessionCommand}"
+										        CommandParameter="{Binding Converter={StaticResource SessionClickParameterConverter}, ConverterParameter=2}"
+										        IsEnabled="{Binding !HasErrors}">
+											<Image Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+										</Button>
+									</StackPanel>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+
+						<TableViewColumn Header="Delete" Width="50">
+							<TableViewColumn.CellTemplate>
+								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
+									<Button Classes="flat"
+									        Command="{Binding $parent[TableView].((vm:MainWindowViewModel)DataContext).DeleteVocabularyCommand}"
+									        CommandParameter="{Binding}">
+										<Image Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/delete-16.png" Width="16" Height="16"/>
+									</Button>
+								</DataTemplate>
+							</TableViewColumn.CellTemplate>
+						</TableViewColumn>
+					</TableView.Columns>
+				</TableView>
+			</Grid>
+		</TabItem>
+
+		<TabItem Header="Lesson">
+			<Grid RowDefinitions="Auto,Auto,*">
+				<WrapPanel Grid.Row="0" Classes="toolbar" Classes.tips="{Binding TipsUsedForCurrentEntry}">
+					<Label Classes="toolbar" Content="Method"/>
+					<ComboBox Classes="toolbar" SelectedIndex="{Binding RandomizeLevel}">
+						<ComboBoxItem Content="0 - No randomization"/>
+						<ComboBoxItem Content="1 - Balanced 70/20/10"/>
+						<ComboBoxItem Content="2 - More random 30/20/50"/>
+						<ComboBoxItem Content="3 - Fully random All"/>
+						<ComboBoxItem Content="4 - Fully random Untrained"/>
+					</ComboBox>
+					<Label Classes="toolbar" Content="Size"/>
+					<TextBox Classes="numeric" Width="30"
+					         Text="{Binding LessonSize, UpdateSourceTrigger=LostFocus}"
+					         ToolTip.Tip="Entries per exercise (3-100)"/>
+					<Label Classes="toolbar" Content="Repeat Lesson"/>
+					<TextBox Classes="numeric" Width="30"
+					         Text="{Binding LessonRepeatCount, UpdateSourceTrigger=LostFocus}"
+					         ToolTip.Tip="Maximum repetitions per lesson (1-100)"/>
+					<Button Classes="link" Command="{Binding ReloadLessonCommand}">
+						<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+							<Image Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+							<TextBlock Text="Reload lesson" VerticalAlignment="Center" Margin="4,0,0,0"/>
+						</StackPanel>
+					</Button>
+				</WrapPanel>
+
+				<Grid Grid.Row="1" Classes.tips="{Binding TipsUsedForCurrentEntry}"
+				      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+					<Label Grid.Row="0" Classes="lesson" Content="{Binding RuText}"/>
+					<Label Grid.Row="1" Classes="tip" Content="{Binding RuTip}"/>
+					<TextBox x:Name="AnswerTextBox" Grid.Row="2" Classes="answer" Text="{Binding Answer}"/>
+					<ItemsControl Grid.Row="3" Classes="tokens" ItemsSource="{Binding TokensResult}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel Orientation="Horizontal"/>
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="models:TokenCheckResult">
+								<Label Classes="token"
+								       Classes.space="{Binding IsSpaceBefore}"
+								       Classes.nonword="{Binding !IsWord}"
+								       Classes.mismatch="{Binding !IsMatch}"
+								       Classes.hidden="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).HideIncorrectTokens}"
+								       Content="{Binding Text}"/>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<Label Grid.Row="4" Classes="tip" Content="{Binding Transcription}"/>
+					<Label Grid.Row="5" Classes="tip" Content="{Binding RuExample}"/>
+					<Label Grid.Row="6" Classes="tip" Content="{Binding EnExample}"/>
+				</Grid>
+
+				<Grid Grid.Row="2" Background="Gainsboro" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*">
+					<Label Grid.Row="0" Classes="lesson" Content="{Binding PrevRuText}"/>
+					<Label Grid.Row="1" Classes="tip" Content="{Binding PrevRuTip}"/>
+					<Label Grid.Row="2" Classes="lesson" Content="{Binding PrevEnText}"/>
+					<Label Grid.Row="3" Classes="tip" Content="{Binding PrevTranscription}"/>
+					<Label Grid.Row="4" Classes="tip" Content="{Binding PrevRuExample}"/>
+					<Label Grid.Row="5" Classes="tip" Content="{Binding PrevEnExample}"/>
+					<Grid Grid.Row="6" Margin="0,2,0,0" RowDefinitions="Auto,Auto,Auto">
+						<ProgressBar Grid.Row="0" Classes="progress" Foreground="PaleTurquoise"
+						             Minimum="0" Value="{Binding QueuesPosition}" Maximum="{Binding QueuesTotal}">
+							<ToolTip.Tip>
+								<TextBlock>
+									<TextBlock.Text>
+										<MultiBinding StringFormat="Total progress: {0}/{1} Lesson progress: {2}/{3}">
+											<Binding Path="QueuesPosition"/>
+											<Binding Path="QueuesTotal"/>
+											<Binding Path="QueuePosition"/>
+											<Binding Path="QueueTotal"/>
+										</MultiBinding>
+									</TextBlock.Text>
+								</TextBlock>
+							</ToolTip.Tip>
+						</ProgressBar>
+						<ProgressBar Grid.Row="1" Classes="progress" Foreground="CornflowerBlue"
+						             Minimum="0" Value="{Binding QueuePosition}" Maximum="{Binding QueueTotal}">
+							<ToolTip.Tip>
+								<TextBlock>
+									<TextBlock.Text>
+										<MultiBinding StringFormat="Total progress: {0}/{1} Lesson progress: {2}/{3}">
+											<Binding Path="QueuesPosition"/>
+											<Binding Path="QueuesTotal"/>
+											<Binding Path="QueuePosition"/>
+											<Binding Path="QueueTotal"/>
+										</MultiBinding>
+									</TextBlock.Text>
+								</TextBlock>
+							</ToolTip.Tip>
+						</ProgressBar>
+
+						<WrapPanel Grid.Row="2" Orientation="Horizontal" Margin="0,2,0,0">
+							<Image Classes="status" Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/dyslexia-16.png"/>
+							<Label Classes="status" Content="{Binding TotalEntitiesAnswered}"/>
+
+							<Image Classes="status" Source="{Binding PrevStatusImage}"/>
+							<Label Classes="status" Content="{Binding PrevStatus}"/>
+
+							<Image Classes="status" Source="avares://MemoryLingo.Avalonia/Presentation/Assets/Images/vocabulary-16.png"/>
+							<Label Classes="status" Content="{Binding VocabularyStat}"/>
+							<Button Classes="link file" Content="{Binding FileName}" Command="{Binding OpenCurrentFileCommand}"/>
+						</WrapPanel>
+					</Grid>
+				</Grid>
+
+				<Grid Grid.Row="0" Grid.RowSpan="2" ZIndex="1000" Background="#80FFFFFF" IsVisible="{Binding IsOverlayVisible}">
+					<Border VerticalAlignment="Top" HorizontalAlignment="Center">
+						<Label Classes="lesson overlay" Content="wait..." Padding="0,50,0,0" HorizontalAlignment="Center"/>
+					</Border>
+				</Grid>
+			</Grid>
+		</TabItem>
+	</TabControl>
+</Window>

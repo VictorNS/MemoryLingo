@@ -8,6 +8,11 @@
 	<ItemGroup>
 		<PackageReference Include="Avalonia" Version="12.2.0" />
 		<PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<AvaloniaResource Include="Presentation\Assets\Images\**" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\MemoryLingo.Core\MemoryLingo.Core.csproj" />

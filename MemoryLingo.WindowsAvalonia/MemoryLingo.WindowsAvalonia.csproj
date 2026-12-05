@@ -6,7 +6,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<AssemblyName>MemoryLingo</AssemblyName>
 		<RootNamespace>MemoryLingo</RootNamespace>
-		<ApplicationIcon>..\MemoryLingo.WPF\Presentation\Assets\Images\dyslexia-32.ico</ApplicationIcon>
+		<ApplicationIcon>..\MemoryLingo.Avalonia\Presentation\Assets\Images\dyslexia-32.ico</ApplicationIcon>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
