@@ -9,7 +9,7 @@
 		<GenerateProgramFile>false</GenerateProgramFile>
 		<AssemblyName>MemoryLingo</AssemblyName>
 		<RootNamespace>MemoryLingo</RootNamespace>
-		<ApplicationIcon>Presentation\Assets\Images\dyslexia-32.ico</ApplicationIcon>
+		<ApplicationIcon>..\MemoryLingo.WPF\Presentation\Assets\Images\dyslexia-32.ico</ApplicationIcon>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
@@ -18,17 +18,6 @@
 	<ItemGroup>
 		<ProjectReference Include="..\MemoryLingo.Core\MemoryLingo.Core.csproj" />
 		<ProjectReference Include="..\MemoryLingo.Infrastructure\MemoryLingo.Infrastructure.csproj" />
-	</ItemGroup>
-	<ItemGroup>
-		<Resource Include="Presentation\Assets\Images\add-16.png" />
-		<Resource Include="Presentation\Assets\Images\check-16.png" />
-		<Resource Include="Presentation\Assets\Images\decrease-16.png" />
-		<Resource Include="Presentation\Assets\Images\delete-16.png" />
-		<Resource Include="Presentation\Assets\Images\dyslexia-16.png" />
-		<Resource Include="Presentation\Assets\Images\dyslexia-32.ico" />
-		<Resource Include="Presentation\Assets\Images\increase-16.png" />
-		<Resource Include="Presentation\Assets\Images\question-mark-16.png" />
-		<Resource Include="Presentation\Assets\Images\refresh-16.png" />
-		<Resource Include="Presentation\Assets\Images\vocabulary-16.png" />
+		<ProjectReference Include="..\MemoryLingo.WPF\MemoryLingo.WPF.csproj" />
 	</ItemGroup>
 </Project>

@@ -276,7 +276,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 				OnPropertyChanged();
 			}
 		}
-	} = "/Presentation/Assets/Images/question-mark-16.png";
+	} = "/MemoryLingo.WPF;component/Presentation/Assets/Images/question-mark-16.png";
 
 	public string PrevStatus
 	{
@@ -721,7 +721,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 		PrevTranscription = WrapTranscription(_previous.Entry.Transcription);
 		PrevRuExample = _previous.Entry.RuExample;
 		PrevEnExample = _previous.Entry.EnExample;
-		PrevStatusImage = $"/Presentation/Assets/Images/{(_previous.Progress.CorrectAnswers == 0 && _previous.Progress.TotalAttempts == 0
+		PrevStatusImage = $"/MemoryLingo.WPF;component/Presentation/Assets/Images/{(_previous.Progress.CorrectAnswers == 0 && _previous.Progress.TotalAttempts == 0
 			? "question-mark-16.png"
 			: _previous.Progress.IsLearned
 				? "check-16.png"

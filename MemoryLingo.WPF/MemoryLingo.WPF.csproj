@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<RootNamespace>MemoryLingo</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\MemoryLingo.Core\MemoryLingo.Core.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Presentation\Assets\Images\add-16.png" />
+		<Resource Include="Presentation\Assets\Images\check-16.png" />
+		<Resource Include="Presentation\Assets\Images\decrease-16.png" />
+		<Resource Include="Presentation\Assets\Images\delete-16.png" />
+		<Resource Include="Presentation\Assets\Images\dyslexia-16.png" />
+		<Resource Include="Presentation\Assets\Images\dyslexia-32.ico" />
+		<Resource Include="Presentation\Assets\Images\increase-16.png" />
+		<Resource Include="Presentation\Assets\Images\question-mark-16.png" />
+		<Resource Include="Presentation\Assets\Images\refresh-16.png" />
+		<Resource Include="Presentation\Assets\Images\vocabulary-16.png" />
+	</ItemGroup>
+</Project>

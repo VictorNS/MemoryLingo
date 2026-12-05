@@ -1,4 +1,4 @@
-<Window x:Class="MemoryLingo.MainWindow"
+﻿<Window x:Class="MemoryLingo.MainWindow"
 		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 		xmlns:vm="clr-namespace:MemoryLingo.Presentation.ViewModels"
@@ -9,7 +9,7 @@
 	<Window.Resources>
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
-				<ResourceDictionary Source="/Presentation/Assets/Styles/MainWindowStyles.xaml"/>
+				<ResourceDictionary Source="/MemoryLingo.WPF;component/Presentation/Assets/Styles/MainWindowStyles.xaml"/>
 			</ResourceDictionary.MergedDictionaries>
 		</ResourceDictionary>
 	</Window.Resources>
@@ -25,13 +25,13 @@
 				<WrapPanel Grid.Row="0" Style="{StaticResource ToolbarWrapPanel}">
 					<Button Command="{Binding AddVocabularyCommand}" Style="{StaticResource ToolbarLinkButton}">
 						<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-							<Image Source="/Presentation/Assets/Images/add-16.png" Width="16" Height="16"/>
+							<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/add-16.png" Width="16" Height="16"/>
 							<TextBlock Text="Add Vocabulary" VerticalAlignment="Center" Margin="4,0,0,0"/>
 						</StackPanel>
 					</Button>
 					<Button Command="{Binding ReloadVocabulariesCommand}" Style="{StaticResource ToolbarLinkButton}">
 						<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-							<Image Source="/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+							<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
 							<TextBlock Text="Reload all sessions" VerticalAlignment="Center" Margin="4,0,0,0"/>
 						</StackPanel>
 					</Button>
@@ -112,7 +112,7 @@
 													<Binding Source="0"/>
 												</MultiBinding>
 											</Button.CommandParameter>
-											<Image Source="/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+											<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
 										</Button>
 									</StackPanel>
 								</DataTemplate>
@@ -158,7 +158,7 @@
 													<Binding Source="1"/>
 												</MultiBinding>
 											</Button.CommandParameter>
-											<Image Source="/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+											<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
 										</Button>
 									</StackPanel>
 								</DataTemplate>
@@ -204,7 +204,7 @@
 													<Binding Source="2"/>
 												</MultiBinding>
 											</Button.CommandParameter>
-											<Image Source="/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+											<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
 										</Button>
 									</StackPanel>
 								</DataTemplate>
@@ -216,7 +216,7 @@
 								<DataTemplate>
 									<Button Command="{Binding DataContext.DeleteVocabularyCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
 											CommandParameter="{Binding}" Background="Transparent" BorderThickness="0">
-										<Image Source="/Presentation/Assets/Images/delete-16.png" Width="16" Height="16"/>
+										<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/delete-16.png" Width="16" Height="16"/>
 									</Button>
 								</DataTemplate>
 							</DataGridTemplateColumn.CellTemplate>
@@ -260,7 +260,7 @@
 						Width="30" ToolTip="Maximum repetitions per lesson (1-100)"/>
 					<Button Command="{Binding ReloadLessonCommand}" Style="{StaticResource ToolbarLinkButton}">
 						<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-							<Image Source="/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
+							<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/refresh-16.png" Width="16" Height="16"/>
 							<TextBlock Text="Reload lesson" VerticalAlignment="Center" Margin="4,0,0,0"/>
 						</StackPanel>
 					</Button>
@@ -398,13 +398,13 @@
 						</ProgressBar>
 
 						<WrapPanel Grid.Row="2" Orientation="Horizontal" Margin="0,2,0,0">
-							<Image Source="/Presentation/Assets/Images/dyslexia-16.png" Style="{StaticResource StatusImage}"/>
+							<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/dyslexia-16.png" Style="{StaticResource StatusImage}"/>
 							<Label Content="{Binding TotalEntitiesAnswered}" Style="{StaticResource StatusLabel}"/>
 
 							<Image Source="{Binding PrevStatusImage}" Style="{StaticResource StatusImage}"/>
 							<Label Content="{Binding PrevStatus}" Style="{StaticResource StatusLabel}"/>
 
-							<Image Source="/Presentation/Assets/Images/vocabulary-16.png" Style="{StaticResource StatusImage}"/>
+							<Image Source="/MemoryLingo.WPF;component/Presentation/Assets/Images/vocabulary-16.png" Style="{StaticResource StatusImage}"/>
 							<Label Content="{Binding VocabularyStat}" Style="{StaticResource StatusLabel}"/>
 							<Button Content="{Binding FileName}" Style="{StaticResource StatusFileButton}" Command="{Binding OpenCurrentFileCommand}" />
 						</WrapPanel>
