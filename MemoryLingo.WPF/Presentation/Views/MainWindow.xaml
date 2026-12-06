@@ -4,6 +4,7 @@
 		xmlns:vm="clr-namespace:MemoryLingo.Presentation.ViewModels"
 		xmlns:converters="clr-namespace:MemoryLingo.Presentation.Converters"
 		Closed="Window_Closed" Loaded="Window_Loaded"
+		Icon="pack://application:,,,/MemoryLingo.WPF;component/Presentation/Assets/Images/dyslexia-32.ico"
 		Title="Memory Lingo" Height="260" Width="600">
 
 	<Window.Resources>

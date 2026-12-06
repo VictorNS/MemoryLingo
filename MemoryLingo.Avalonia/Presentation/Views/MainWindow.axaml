@@ -54,7 +54,14 @@
 								</DataTemplate>
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
-						<TableViewColumn Header="Last Session" Width="110">
+						<TableViewColumn Width="Auto" MinWidth="100">
+							<TableViewColumn.Header>
+								<Panel>
+									<TextBlock Text="Last Session"/>
+									<!-- Data is pre-sorted descending; TableView has no built-in sort glyph -->
+									<Path Classes="sort" Data="M0,0 L8,0 L4,4 Z"/>
+								</Panel>
+							</TableViewColumn.Header>
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<TextBlock Classes="cell"
@@ -64,7 +71,7 @@
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
 
-						<TableViewColumn Header="Session 1" Width="80">
+						<TableViewColumn Header="Session 1" Width="Auto" MinWidth="80">
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<TextBlock Classes="cell time"
@@ -73,7 +80,7 @@
 								</DataTemplate>
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
-						<TableViewColumn Header="➡️Status" Width="110">
+						<TableViewColumn Header="➡️Status" Width="Auto">
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -95,7 +102,7 @@
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
 
-						<TableViewColumn Header="Session 2" Width="80">
+						<TableViewColumn Header="Session 2" Width="Auto" MinWidth="80">
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<TextBlock Classes="cell time"
@@ -105,7 +112,7 @@
 								</DataTemplate>
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
-						<TableViewColumn Header="➡️Status" Width="110">
+						<TableViewColumn Header="➡️Status" Width="Auto">
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -127,7 +134,7 @@
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
 
-						<TableViewColumn Header="Session 3" Width="80">
+						<TableViewColumn Header="Session 3" Width="Auto" MinWidth="80">
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<TextBlock Classes="cell time"
@@ -137,7 +144,7 @@
 								</DataTemplate>
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
-						<TableViewColumn Header="➡️Status" Width="110">
+						<TableViewColumn Header="➡️Status" Width="Auto">
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -159,7 +166,7 @@
 							</TableViewColumn.CellTemplate>
 						</TableViewColumn>
 
-						<TableViewColumn Header="Delete" Width="50">
+						<TableViewColumn Header="Delete" Width="Auto" HorizontalContentAlignment="Center">
 							<TableViewColumn.CellTemplate>
 								<DataTemplate x:DataType="vr:VocabularyReferenceModel">
 									<Button Classes="flat"

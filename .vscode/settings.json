@@ -2,5 +2,9 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.patterns": {
     "*.cs": "${capture}.Tests.cs"
+  },
+  "chat.tools.terminal.autoApprove": {
+    "dotnet build": true,
+    "ForEach-Object": true
   }
 }

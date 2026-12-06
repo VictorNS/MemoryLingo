@@ -1,6 +1,25 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+	<!-- Fluent2 TableView metrics are tuned for touch; shrink them to match the WPF DataGrid -->
+	<Styles.Resources>
+		<x:Double x:Key="TableViewRowMinHeight">0</x:Double>
+		<x:Double x:Key="TableViewHeaderFontSize">12</x:Double>
+		<x:Double x:Key="TableViewCellFontSize">12</x:Double>
+		<FontWeight x:Key="TableViewHeaderFontWeight">Normal</FontWeight>
+		<Thickness x:Key="TableViewHeaderCellPadding">4,2</Thickness>
+		<Thickness x:Key="TableViewCellPadding">2,1</Thickness>
+		<!-- Fluent2 adds a 2px gap under the tab strip -->
+		<Thickness x:Key="TabControlTopPlacementItemMargin">0</Thickness>
+		<!-- Fluent2 TextBox border is a gradient with a dark bottom edge; use a flat WPF-like border -->
+		<SolidColorBrush x:Key="TextControlBorderBrush" Color="Silver"/>
+		<SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Gray"/>
+		<SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#0078D4"/>
+		<SolidColorBrush x:Key="TextControlElevationBorderBrushFocused" Color="#0078D4"/>
+		<Thickness x:Key="TextControlThemeBorderThickness">1</Thickness>
+		<Thickness x:Key="TextControlThemeBorderThicknessFocused">1</Thickness>
+	</Styles.Resources>
+
 	<!-- Tabs -->
 	<Style Selector="TabControl">
 		<Setter Property="Background" Value="LightCyan"/>
@@ -9,6 +28,9 @@
 		<Setter Property="Padding" Value="0"/>
 		<Setter Property="TabStripPlacement" Value="Top"/>
 	</Style>
+	<Style Selector="TabControl /template/ ItemsPresenter#PART_ItemsPresenter > WrapPanel">
+		<Setter Property="Background" Value="White"/>
+	</Style>
 	<Style Selector="TabItem">
 		<Setter Property="Background" Value="White"/>
 		<Setter Property="Foreground" Value="Black"/>
@@ -16,9 +38,14 @@
 		<Setter Property="MinHeight" Value="0"/>
 		<Setter Property="Padding" Value="8,4"/>
 		<Setter Property="Margin" Value="0"/>
+		<Setter Property="BorderBrush" Value="White"/>
+		<Setter Property="BorderThickness" Value="2,2,2,0"/>
 		<Setter Property="Template">
 			<ControlTemplate TargetType="TabItem">
-				<Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+				<Border Background="{TemplateBinding Background}"
+				        BorderBrush="{TemplateBinding BorderBrush}"
+				        BorderThickness="{TemplateBinding BorderThickness}"
+				        Padding="{TemplateBinding Padding}">
 					<ContentPresenter Name="HeaderPresenter"
 					                  Content="{TemplateBinding Header}"
 					                  ContentTemplate="{TemplateBinding HeaderTemplate}"
@@ -195,6 +222,15 @@
 		<Setter Property="BorderThickness" Value="0"/>
 		<Setter Property="CornerRadius" Value="0"/>
 		<Setter Property="Background" Value="LightCyan"/>
+		<!-- Fluent2 template doesn't render the indicator at 4px height; use a flat WPF-like bar -->
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Border Background="{TemplateBinding Background}">
+					<Border Name="PART_Indicator" HorizontalAlignment="Left"
+					        Background="{TemplateBinding Foreground}"/>
+				</Border>
+			</ControlTemplate>
+		</Setter>
 	</Style>
 
 	<!-- Vocabularies table: replaces WPF DataTriggers on LastSessionOlderThan7Days/HasErrors/SessionNOutdated -->
@@ -203,11 +239,34 @@
 		<Setter Property="FontSize" Value="12"/>
 		<Setter Property="Margin" Value="0"/>
 		<Setter Property="BorderThickness" Value="0"/>
-		<Setter Property="Background" Value="LightCyan"/>
+		<Setter Property="Background" Value="White"/>
+	</Style>
+	<!-- Theme sets MinHeight=40 via StaticResource at Template priority; a pseudo-class selector raises this setter to StyleTrigger priority so it wins -->
+	<Style Selector="TableView /template/ TableViewColumnHeadersPresenter:not(:disabled)">
+		<Setter Property="MinHeight" Value="0"/>
+	</Style>
+	<Style Selector="TableViewColumnHeader">
+		<Setter Property="FontSize" Value="12"/>
+		<Setter Property="FontWeight" Value="Normal"/>
+		<Setter Property="Padding" Value="4,2"/>
+		<Setter Property="MinHeight" Value="0"/>
+	</Style>
+	<Style Selector="Path.sort">
+		<Setter Property="Fill" Value="Gray"/>
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+		<Setter Property="Margin" Value="0,-3,0,0"/>
 	</Style>
 	<Style Selector="TableViewRow">
 		<Setter Property="MinHeight" Value="0"/>
 		<Setter Property="Padding" Value="0"/>
+	</Style>
+	<Style Selector="TableViewCell">
+		<Setter Property="FontSize" Value="12"/>
+		<Setter Property="Padding" Value="2,1"/>
+		<Setter Property="MinHeight" Value="0"/>
+		<Setter Property="BorderBrush" Value="#29000000"/>
+		<Setter Property="BorderThickness" Value="0,0,1,0"/>
 	</Style>
 	<Style Selector="TextBlock.cell">
 		<Setter Property="VerticalAlignment" Value="Center"/>

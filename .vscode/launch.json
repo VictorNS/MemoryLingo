@@ -3,19 +3,19 @@
     "version": "0.2.0",
     "configurations": [
         {
-			"name": "debug-win",
+			"name": "win",
 			"type": "dotnet",
 			"request": "launch",
 			"projectPath": "${workspaceFolder}/MemoryLingo.Windows/MemoryLingo.Windows.csproj"
 		},
         {
-			"name": "debug-win-avalonia",
+			"name": "win-avalonia",
 			"type": "dotnet",
 			"request": "launch",
 			"projectPath": "${workspaceFolder}/MemoryLingo.WindowsAvalonia/MemoryLingo.WindowsAvalonia.csproj"
 		},
         {
-			"name": "debug-mac",
+			"name": "mac",
 			"type": "dotnet",
 			"request": "launch",
 			"projectPath": "${workspaceFolder}/MemoryLingo.Mac/MemoryLingo.Mac.csproj"
