@@ -29,6 +29,7 @@ public partial class MainWindowViewModel : ObservableObject
 
 	#region logic properties
 	readonly ISettingsStore _settingsService;
+	readonly IPathSettingsStore _pathSettingsStore;
 	readonly EntryValidationService _entryValidationService;
 	readonly ILearnService _learnService;
 	readonly ILogService _logService;
@@ -121,10 +122,11 @@ public partial class MainWindowViewModel : ObservableObject
 	static string WrapTranscription(string t) => t.StartsWith('[') ? t : $"[{t}]";
 	#endregion UI properties
 
-	public MainWindowViewModel(ISettingsStore settingsService, EntryValidationService entryValidationService, ILearnService learnService,
+	public MainWindowViewModel(ISettingsStore settingsService, IPathSettingsStore pathSettingsStore, EntryValidationService entryValidationService, ILearnService learnService,
 		ILogService logService, ISpeechService speechService, ISynthesisService synthesisService, IDialogService dialogService)
 	{
 		_settingsService = settingsService;
+		_pathSettingsStore = pathSettingsStore;
 		_entryValidationService = entryValidationService;
 		_learnService = learnService;
 		_logService = logService;
@@ -228,11 +230,15 @@ public partial class MainWindowViewModel : ObservableObject
 	[RelayCommand]
 	async Task AddVocabulary()
 	{
-		var filePath = await _dialogService.PickExcelFileAsync();
+		var pathSettings = _pathSettingsStore.Get();
+		var filePath = await _dialogService.PickExcelFileAsync(pathSettings.VocabularyListPath);
 		if (string.IsNullOrWhiteSpace(filePath))
 			return;
-
-		if (VocabulariesCollection.Any(v => v.FilePath.Equals(filePath, StringComparison.OrdinalIgnoreCase)))
+		var path = Path.GetDirectoryName(filePath);
+		if (!pathSettings.VocabularyListPath.Equals(path, StringComparison.OrdinalIgnoreCase))
+			return;
+		var fileName = Path.GetFileName(filePath);
+		if (VocabulariesCollection.Any(v => v.FileName.Equals(fileName, StringComparison.OrdinalIgnoreCase)))
 		{
 			await _dialogService.ShowStopAsync("Duplicate", "This vocabulary file is already added.");
 			return;
@@ -248,7 +254,7 @@ public partial class MainWindowViewModel : ObservableObject
 		if (vocabularyFile == null)
 			return;
 
-		_learnService.RemoveVocabularyFile(vocabularyFile.FilePath);
+		_learnService.RemoveVocabularyFile(vocabularyFile.FileName);
 		VocabulariesCollection.Remove(vocabularyFile);
 	}
 

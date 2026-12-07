@@ -2,7 +2,7 @@ namespace MemoryLingo.Core.Contracts.VocabularyReference;
 
 public class VocabularyReferenceDto
 {
-	public required string FilePath { get; set; }
+	public required string FileName { get; set; }
 	public List<VocabularyReferenceSession> Sessions { get; set; } = [];
 	public string ErrorMessage { get; set; } = string.Empty;
 

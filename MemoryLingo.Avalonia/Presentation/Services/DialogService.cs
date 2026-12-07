@@ -23,10 +23,11 @@ public sealed class DialogService(Window owner) : IDialogService
 	public async Task<bool> ConfirmAsync(string title, string message) =>
 		await ShowAsync(title, message, ButtonEnum.YesNo, Icon.Question) == ButtonResult.Yes;
 
-	public async Task<string?> PickExcelFileAsync()
+	public async Task<string?> PickExcelFileAsync(string defaultFolder)
 	{
 		var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
 		{
+			SuggestedStartLocation = await owner.StorageProvider.TryGetFolderFromPathAsync(defaultFolder),
 			AllowMultiple = false,
 			FileTypeFilter = [ExcelFileType]
 		});

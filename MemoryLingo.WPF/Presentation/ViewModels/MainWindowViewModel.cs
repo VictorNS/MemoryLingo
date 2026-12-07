@@ -19,6 +19,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 {
 	#region logic properties
 	readonly ISettingsStore _settingsService;
+	readonly IPathSettingsStore _pathSettingsStore;
 	readonly EntryValidationService _entryValidationService;
 	readonly ILearnService _learnService;
 	readonly ILogService _logService;
@@ -450,10 +451,11 @@ public class MainWindowViewModel : INotifyPropertyChanged
 	static string WrapTranscription(string t) => t.StartsWith('[') ? t : $"[{t}]";
 	#endregion UI properties
 
-	public MainWindowViewModel(ISettingsStore settingsService, EntryValidationService entryValidationService, ILearnService learnService,
+	public MainWindowViewModel(ISettingsStore settingsService, IPathSettingsStore pathSettingsStore, EntryValidationService entryValidationService, ILearnService learnService,
 		ILogService logService, ISpeechService speechService, ISynthesisService synthesisService)
 	{
 		_settingsService = settingsService;
+		_pathSettingsStore = pathSettingsStore;
 		_entryValidationService = entryValidationService;
 		_learnService = learnService;
 		_logService = logService;
@@ -587,7 +589,12 @@ public class MainWindowViewModel : INotifyPropertyChanged
 
 		if (openFileDialog.ShowDialog() == true)
 		{
-			if (VocabulariesCollection.Any(v => v.FilePath.Equals(openFileDialog.FileName, StringComparison.OrdinalIgnoreCase)))
+			var pathSettings = _pathSettingsStore.Get();
+			var path = System.IO.Path.GetDirectoryName(openFileDialog.FileName);
+			if (!pathSettings.VocabularyListPath.Equals(path, StringComparison.OrdinalIgnoreCase))
+				return;
+			var fileName = System.IO.Path.GetFileName(openFileDialog.FileName);
+			if (VocabulariesCollection.Any(v => v.FileName.Equals(fileName, StringComparison.OrdinalIgnoreCase)))
 			{
 				SW.MessageBox.Show("This vocabulary file is already added.", "Duplicate", SW.MessageBoxButton.OK, SW.MessageBoxImage.Stop);
 				return;
@@ -605,7 +612,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
 		if (vocabularyFile == null)
 			return;
 
-		_learnService.RemoveVocabularyFile(vocabularyFile.FilePath);
+		_learnService.RemoveVocabularyFile(vocabularyFile.FileName);
 		VocabulariesCollection.Remove(vocabularyFile);
 	}
 

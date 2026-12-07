@@ -13,11 +13,11 @@ public partial class MainWindow : Window
 	readonly IWindowSettingsStore _windowSettingsStore;
 	public MainWindowViewModel ViewModel { get; }
 
-	public MainWindow(ISettingsStore settingsService, IWindowSettingsStore windowSettingsStore, EntryValidationService entryValidationService, ILearnService learnService, ILogService logService, ISpeechService speechService, ISynthesisService synthesisService)
+	public MainWindow(ISettingsStore settingsService, IPathSettingsStore pathSettingsStore, IWindowSettingsStore windowSettingsStore, EntryValidationService entryValidationService, ILearnService learnService, ILogService logService, ISpeechService speechService, ISynthesisService synthesisService)
 	{
 		InitializeComponent();
 		_windowSettingsStore = windowSettingsStore;
-		ViewModel = new MainWindowViewModel(settingsService, entryValidationService, learnService, logService, speechService, synthesisService);
+		ViewModel = new MainWindowViewModel(settingsService, pathSettingsStore, entryValidationService, learnService, logService, speechService, synthesisService);
 	}
 
 	void Window_Loaded(object sender, RoutedEventArgs e)

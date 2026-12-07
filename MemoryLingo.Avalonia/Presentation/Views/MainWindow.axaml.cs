@@ -22,11 +22,12 @@ public partial class MainWindow : Window
 		InitializeComponent();
 	}
 
-	public MainWindow(ISettingsStore settingsService, IWindowSettingsStore windowSettingsStore, EntryValidationService entryValidationService, ILearnService learnService, ILogService logService, ISpeechService speechService, ISynthesisService synthesisService)
+	public MainWindow(ISettingsStore settingsService, IPathSettingsStore pathSettingsStore, IWindowSettingsStore windowSettingsStore, EntryValidationService entryValidationService, ILearnService learnService, ILogService logService, ISpeechService speechService, ISynthesisService synthesisService)
 		: this()
 	{
 		_windowSettingsStore = windowSettingsStore;
-		ViewModel = new MainWindowViewModel(settingsService, entryValidationService, learnService, logService, speechService, synthesisService, new DialogService(this));
+		var dialogService = new DialogService(this);
+		ViewModel = new MainWindowViewModel(settingsService, pathSettingsStore, entryValidationService, learnService, logService, speechService, synthesisService, dialogService);
 		RestoreWindowSettings(windowSettingsStore.Get());
 	}
 

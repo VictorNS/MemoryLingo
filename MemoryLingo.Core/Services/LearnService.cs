@@ -11,7 +11,7 @@ public interface ILearnService
 	IReadOnlyList<VocabularyReferenceModel> LoadVocabularyList(bool forceReloadSession);
 	IReadOnlyList<VocabularyReferenceModel> GetVocabularyList();
 	VocabularyReferenceModel AddVocabularyFile(string filePath);
-	void RemoveVocabularyFile(string filePath);
+	void RemoveVocabularyFile(string fileName);
 
 	VocabularyExcelDto? StartVocabularySession(string filePath, int sessionIndex, bool continueSession);
 	EntryContainer GetFirstEntry();
@@ -93,9 +93,9 @@ public class LearnService : ILearnService
 		return vr;
 	}
 
-	public void RemoveVocabularyFile(string filePath)
+	public void RemoveVocabularyFile(string fileName)
 	{
-		_vocabularyReferenceService.RemoveAndSave(filePath);
+		_vocabularyReferenceService.RemoveAndSave(fileName);
 	}
 
 	(VocabularyExcelDto Vocabulary, VocabularyCheckResult CheckResult) LoadAndCheckVocabularyFile(string filePath)
@@ -251,7 +251,7 @@ public class LearnService : ILearnService
 			// update vocabulary progress
 			_vocabularyProgressStore.Save(_vocabulary.FilePath, _session.SessionIndex, _vocabularyProgress);
 			var progress = _vocabularyProgress.GetSessionProgress(_session.SessionIndex);
-			_vocabularyReferenceService.UpdateSessionAndSave(_vocabulary.FilePath, _session.SessionIndex, progress.LearnedEntries, progress.TotalEntries);
+			_vocabularyReferenceService.UpdateSessionAndSave(_vocabulary.FileName, _session.SessionIndex, progress.LearnedEntries, progress.TotalEntries);
 		}
 
 		return _session.Queue.Count > 0;
@@ -431,7 +431,7 @@ public class LearnService : ILearnService
 				_session.VocabularyLearnedCount++;
 				// update vocabulary progress
 				var progress = _vocabularyProgress.GetSessionProgress(_session.SessionIndex);
-				_vocabularyReferenceService.UpdateSessionAndSave(_vocabulary.FilePath, _session.SessionIndex, progress.LearnedEntries, progress.TotalEntries);
+				_vocabularyReferenceService.UpdateSessionAndSave(_vocabulary.FileName, _session.SessionIndex, progress.LearnedEntries, progress.TotalEntries);
 			}
 		}
 

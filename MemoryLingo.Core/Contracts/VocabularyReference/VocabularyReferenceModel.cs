@@ -38,37 +38,4 @@ public class VocabularyReferenceModel
 			Sessions = [new(), new(), new()]
 		};
 	}
-
-	public static VocabularyReferenceModel FromData(VocabularyReferenceDto data)
-	{
-		data.EnsureValid();
-
-		return new VocabularyReferenceModel
-		{
-			FilePath = data.FilePath,
-			FileName = Path.GetFileName(data.FilePath),
-			Sessions = data.Sessions,
-			ErrorMessage = data.ErrorMessage
-		};
-	}
-
-	public static IReadOnlyList<VocabularyReferenceModel> FromDataList(IReadOnlyList<VocabularyReferenceDto> dataList)
-	{
-		return [.. dataList.Select(FromData)];
-	}
-
-	public static IReadOnlyList<VocabularyReferenceDto> ToDataList(IReadOnlyList<VocabularyReferenceModel> models)
-	{
-		return [.. models.Select(m => m.ToData())];
-	}
-
-	public VocabularyReferenceDto ToData()
-	{
-		return new VocabularyReferenceDto
-		{
-			FilePath = FilePath,
-			Sessions = Sessions,
-			ErrorMessage = ErrorMessage
-		};
-	}
 }

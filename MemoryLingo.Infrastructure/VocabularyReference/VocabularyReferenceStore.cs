@@ -42,9 +42,9 @@ public class VocabularyReferenceStore : IVocabularyReferenceStore
 		Save();
 	}
 
-	public void RemoveAndSave(string filePath)
+	public void RemoveAndSave(string fileName)
 	{
-		var vocabulary = _vocabularies.FirstOrDefault(x => x.FilePath == filePath);
+		var vocabulary = _vocabularies.FirstOrDefault(x => x.FileName.Equals(fileName, StringComparison.OrdinalIgnoreCase));
 
 		if (vocabulary is null)
 			return;
@@ -53,9 +53,9 @@ public class VocabularyReferenceStore : IVocabularyReferenceStore
 		Save();
 	}
 
-	public void UpdateSessionAndSave(string filePath, int sessionIndex, int learnedEntries, int totalEntries)
+	public void UpdateSessionAndSave(string fileName, int sessionIndex, int learnedEntries, int totalEntries)
 	{
-		var vocabulary = _vocabularies.FirstOrDefault(x => x.FilePath == filePath);
+		var vocabulary = _vocabularies.FirstOrDefault(x => x.FileName.Equals(fileName, StringComparison.OrdinalIgnoreCase));
 
 		if (vocabulary is null)
 			return;
@@ -77,7 +77,6 @@ public class VocabularyReferenceStore : IVocabularyReferenceStore
 
 	public void Save()
 	{
-		Directory.CreateDirectory(DefaultFilesOptions.AppFolder);
 		var json = JsonSerializer.Serialize(_vocabularies, DefaultFilesOptions.SerializerOptions);
 		File.WriteAllText(_filePath, json);
 	}
